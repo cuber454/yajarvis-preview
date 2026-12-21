@@ -31,7 +31,7 @@ jobs:
       - run: sh build.sh
         env:
           VERSION: 0.10.0
-          REPO: ${{ github.repository }}
+          REPO: newfpv/YaJarvis
           STATION_ARCHES: ${{ matrix.arch }}
           STATION_CORE_ONLY: ${{ startsWith(github.ref_name, 'preview-build/core-') && '1' || '0' }}
           STATION_PLUGIN_IDS: ${{ startsWith(github.ref_name, 'preview-build/voice-') && 'vpn chatgpt' || '' }}
