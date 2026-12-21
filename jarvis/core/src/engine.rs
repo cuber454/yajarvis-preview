@@ -43,6 +43,11 @@ pub(crate) mod voice_preview;
 mod wake_reply;
 pub(crate) use wake_reply::ReplySet;
 
+/// Окно, в котором активация Алисы сразу после нашего слова активации считается откликом
+/// на то же самое слово: штатный нечёткий детектор часто срабатывает на «Джарвис» на
+/// секунду позже локального KWS. То же значение, что у переключения слова в диалоге.
+const ALICE_WAKE_GRACE_MS: u64 = 2500;
+
 #[derive(Clone)]
 struct PendingWake {
     source: String,
@@ -2679,7 +2684,7 @@ impl Engine {
         self.leds.set_alice_active(until);
         // Old maind log lines can arrive after the local detector has won.
         let local_just_started = self.st.lock().unwrap().last_wake
-            .is_some_and(|at| now.saturating_duration_since(at) < Duration::from_millis(650));
+            .is_some_and(|at| now.saturating_duration_since(at) < Duration::from_millis(ALICE_WAKE_GRACE_MS));
         if wake && !local_just_started && self.talking() && !self.timers.is_ringing() && !self.is_alarm_streaming() {
             self.end_chat("позвали Алису");
         }
