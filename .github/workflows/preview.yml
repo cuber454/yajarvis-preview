@@ -1,3 +1,4 @@
+# touch: register workflow on fork
 name: Preview installer
 on:
   push:
